@@ -5,6 +5,28 @@
 - 题型覆盖：单选 81 · 多选 28 · 判断 24（共 133 题），实锤答案、推荐答案、高频必背均已标注
 - 两份来源：①《题库合并-两卷93题》93 题 ②《WorkBuddy·销售一页纸（二）·企业版 vs 个人版》(v5.2.1, 2026-07-04) 补充 40 题
 - 五大模式：背题模式（两步翻面）、真实答题（按真实考试结构抽题 / 计时 / 判分 / 连对统计）、错题本（localStorage 持久化）、**概念白话**、备考要点（价格数字锚点 + 临场清单）
+
+### English Summary
+
+**WorkBuddy 讲师认证题库自测** is a **single-file, fully offline web app** for preparing the WorkBuddy
+instructor certification exam — 133 questions in one self-contained `index.html` with no backend, no
+dependency and no network request, so it opens directly in the WeChat in-app browser.
+
+- **133 questions** — 81 single-choice · 28 multiple-choice · 24 true/false, with the exact answer, a
+  recommended answer and high-frequency flags marked
+- **Five modes** — flashcard drill, real-exam mode (timed, auto-scored, streak tracking), a persistent
+  wrong-answer book, plain-language concept explanations, and last-minute revision notes
+- **Offline-first** — progress and wrong answers persist in `localStorage`
+- **Design system** — rebuilt on the official WorkBuddy `--wb2-*` design tokens
+
+> Keywords: `exam practice app` · `certification quiz` · `offline single-file web app` · `flashcard app`
+> `wrong answer book` · `WeChat mini program style quiz` · `WorkBuddy instructor certification` · `vanilla JS quiz application`
+
+<p align="center">
+  <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="150"/>
+  <br/>
+  <sub>📮 <b>公众号「算力白肉」</b> —— 记录这些工程背后的真实产研决策与踩坑实录 · 微信扫一扫关注</sub>
+</p>
 - 形态：单个自包含 `index.html`，无外部依赖、无网络请求，可直接在微信内置浏览器打开
 
 ## 设计体系：对齐 WorkBuddy 官方

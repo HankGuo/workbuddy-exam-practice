@@ -1,0 +1,30 @@
+# workbuddy-exam-practice
+
+> Single-file, fully offline web app for preparing the WorkBuddy instructor certification exam — 133 questions in one self-contained index.html with no backend, no dependency and no network request, so it opens directly in the WeChat in-app browser.
+
+## Canonical Quick Facts
+
+- **Project**: `workbuddy-exam-practice` (MIT License, maintained by HankGuo / 算力白肉)
+- **Category**: Exam Practice App, Certification Quiz, Offline Single-File Web App, Flashcard App, Wrong-Answers Book
+- **Question Bank**: 133 questions — 81 single-choice, 28 multiple-choice, 24 true/false — each tagged with the exact answer, a recommended answer and a high-frequency flag
+- **Sources**: Merged two-paper question bank (93 questions) plus 40 questions derived from the WorkBuddy enterprise-vs-personal pricing one-pager v5.2.1 (2026-07-04)
+- **Five Modes**: Flashcard drill (two-step flip), real-exam mode (structure-accurate sampling, timer, scoring, streak tracking), wrong-answer book, plain-language concept explanations, and last-minute revision notes
+- **Persistence**: Progress and wrong answers persist in `localStorage`
+- **Design System**: Rebuilt on the official WorkBuddy `--wb2-*` design tokens (brand, surface, border, radius, pattern backgrounds)
+- **Distribution**: Deployed via GitHub Pages with a `CNAME`; fully offline so it also opens in the WeChat in-app browser
+
+## Documentation & Entry Points
+
+- [README.md](./README.md): Full Chinese documentation: feature list and the WorkBuddy design-token table
+- [index.html](./index.html): The complete self-contained application (no external dependencies or network requests)
+- [data.js](./data.js): The built question bank
+- [build_questions.py](./build_questions.py): Question-bank build and merge script
+- [build.js](./build.js): Build pipeline for the single-file output
+- [e2e.js](./e2e.js): End-to-end and harness tests
+- [wechat-assets/](./wechat-assets/): WeChat article assets and cover generator
+
+## Related
+
+- [算力白肉 · 个人主页](https://aichi.food/) — HANK（五花肉）的作品库与手记
+- [GitHub Profile](https://github.com/HankGuo) — 全部开源项目与代表作
+- 公众号「算力白肉」— 记录这些工程背后的真实产研决策与踩坑实录（见 README 顶部二维码）
