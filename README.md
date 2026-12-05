@@ -22,11 +22,6 @@ dependency and no network request, so it opens directly in the WeChat in-app bro
 > Keywords: `exam practice app` · `certification quiz` · `offline single-file web app` · `flashcard app`
 > `wrong answer book` · `WeChat mini program style quiz` · `WorkBuddy instructor certification` · `vanilla JS quiz application`
 
-<p align="center">
-  <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="150"/>
-  <br/>
-  <sub>📮 <b>公众号「算力白肉」</b> —— 记录这些工程背后的真实产研决策与踩坑实录 · 微信扫一扫关注</sub>
-</p>
 - 形态：单个自包含 `index.html`，无外部依赖、无网络请求，可直接在微信内置浏览器打开
 
 ## 设计体系：对齐 WorkBuddy 官方
@@ -114,3 +109,14 @@ node _shots.js       # 截图，用于视觉复核
 ```
 
 改动题库或讲解后，重跑 `node augment.js && node build.js` 即可。
+
+<details>
+<summary><sub>微信公众号 · 扫码关注「算力白肉」</sub></summary>
+
+<p align="center">
+  <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="150"/>
+  <br/>
+  <sub>真实产研实录 · 不写 AI 味文章 —— 这些工程背后的取舍、踩坑与实测数据</sub>
+</p>
+
+</details>
