@@ -1,10 +1,10 @@
 {
   "name": "2026-11-02-11-54-41",
   "version": "1.0.0",
-  "description": "",
+  "description": "离线认证题库自测应用 —— 单文件自包含 HTML",
   "main": "data.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node test_harness.js"
   },
   "keywords": [],
   "author": "",

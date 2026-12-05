@@ -47,7 +47,7 @@ const tests = `
   assert(document.getElementById("view").innerHTML.includes("背题模式"), "home has modes");
 
   go("memorize");
-  assert(document.getElementById("memoBody").innerHTML.includes("显示解析"), "memorize shows reveal btn");
+  assert(document.getElementById("memoBody").innerHTML.includes("显示答案"), "memorize shows reveal btn");
 
   memo.revealed=true; renderMemoBody();
   assert(document.getElementById("memoBody").innerHTML.includes("正确答案"), "memorize reveal shows answer");
@@ -61,7 +61,10 @@ const tests = `
   // exam full
   examCfg.range="all"; examCfg.qty="all"; examCfg.timer=false;
   startExam();
-  assert(exam && exam.list.length===93, "exam full list=93 got "+(exam&&exam.list.length));
+  // The question bank grows over time, so the count is read from the data
+  // rather than hard-coded. A hard-coded 93 silently started failing when
+  // the bank reached 133 questions, and the harness still exited 0.
+  assert(exam && exam.list.length===QUESTIONS.length, "exam full list="+QUESTIONS.length+" got "+(exam&&exam.list.length));
   // answer everything correctly
   exam.list.forEach(q=>{ exam.answers[q.id]=q.answer.slice(); });
   submitExam();
@@ -88,7 +91,7 @@ const tests = `
 
   // review
   openReview(QUESTIONS[0], true);
-  assert(document.getElementById("view").innerHTML.includes("显示解析"), "review shows reveal");
+  assert(document.getElementById("view").innerHTML.includes("显示答案"), "review shows reveal");
 
   // notes
   go("notes");
@@ -98,11 +101,28 @@ const tests = `
   assert(isCorrect(QUESTIONS[0], QUESTIONS[0].answer.slice())===true, "isCorrect true");
   assert(isCorrect(QUESTIONS[0], ["Z"])===false, "isCorrect false");
 
-  // buildExplanation returns string for all
-  let exOk=true; QUESTIONS.forEach(q=>{ if(typeof buildExplanation(q)!=="string") exOk=false; });
-  assert(exOk, "buildExplanation works for all 93");
+  // Every question must render through the answer builder without throwing,
+  // and must produce a non-empty explanation string.
+  let exOk=true, exBad=[];
+  QUESTIONS.forEach(q=>{
+    let html;
+    try { html = buildAnswer(q); } catch(e){ exOk=false; exBad.push(q.id+":"+e.message); return; }
+    if (typeof html!=="string" || !html.length) { exOk=false; exBad.push(q.id); }
+  });
+  assert(exOk, "buildAnswer renders every question ("+QUESTIONS.length+")"+(exBad.length?": "+exBad.slice(0,5).join(", "):""));
+
+  // Every question must have a well-formed answer for its type.
+  let shapeOk=true, shapeBad=[];
+  QUESTIONS.forEach(q=>{
+    const a=q.answer;
+    if(q.type==="single" && !(Array.isArray(a) && a.length===1)) { shapeOk=false; shapeBad.push(q.id); }
+    if(q.type==="multiple" && !(Array.isArray(a) && a.length>=2)) { shapeOk=false; shapeBad.push(q.id); }
+    if(q.type==="bool" && !(Array.isArray(a) && a.length>=1)) { shapeOk=false; shapeBad.push(q.id); }
+  });
+  assert(shapeOk, "every answer matches its question type"+(shapeBad.length?": "+shapeBad.slice(0,5).join(", "):""));
 
   console.log(fail===0? "ALL PASS":"HAS FAILURES:"+fail);
+  globalThis.__harnessFailures = fail;
 })();
 `;
 
@@ -110,8 +130,27 @@ const vm = require("vm");
 const ctx = { document, window, localStorage, console, setInterval:()=>0, clearInterval:()=>{}, setTimeout:()=>0, clearTimeout:()=>{}, Math, JSON, RegExp, Array, Object, String, Number, parseInt };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
+let threw = null;
 try {
   vm.runInContext(scripts[0] + "\n" + appCode + tests, ctx, { filename: "app.js" });
 } catch (e) {
+  threw = e;
   console.log("THREW:", e.message, "\n", e.stack.split("\n").slice(0,4).join("\n"));
 }
+
+// A failing assertion must fail the process. The harness used to print
+// "HAS FAILURES" and still exit 0, so a broken build looked green in CI.
+const failures = typeof ctx.__harnessFailures === "number" ? ctx.__harnessFailures : null;
+if (threw) {
+  console.error("\nHarness threw before completing — treating as a failure.");
+  process.exit(1);
+}
+if (failures === null) {
+  console.error("\nHarness did not report a result — treating as a failure.");
+  process.exit(1);
+}
+if (failures > 0) {
+  console.error(`\n${failures} assertion(s) failed.`);
+  process.exit(1);
+}
+console.log("Harness passed.");

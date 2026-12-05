@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harness:
+    # The app is a single self-contained HTML file, so the harness runs it in
+    # a Node vm with a stubbed DOM — no browser, no server, no dependencies.
+    #
+    # The harness previously printed "HAS FAILURES" and still exited 0, and
+    # it referenced a function that no longer exists, so it had been failing
+    # silently. It now exits non-zero on a failed assertion or a thrown
+    # error, which is what makes this job worth running.
+    name: Headless harness
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run the harness
+        run: node test_harness.js
+
+      - name: Syntax check
+        run: |
+          set -e
+          failed=0
+          while IFS= read -r f; do
+            if ! node --check "$f"; then
+              echo "::error file=$f::syntax check failed"
+              failed=1
+            fi
+          done < <(find . -name '*.js' -not -path './node_modules/*' -not -path './.git/*')
+          exit $failed
